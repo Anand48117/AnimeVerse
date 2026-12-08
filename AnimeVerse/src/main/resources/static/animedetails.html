@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<title>Anime Details | AnimeVerse</title>
+
+	<!-- Bootstrap CSS -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+	<style>
+		:root {
+			--background: #10101a;
+			--surface: #191927;
+			--accent: #00ff99;
+			--accent-hover: #00cc7a;
+			--border: #33334b;
+			--muted: #b8b8c7;
+		}
+
+		html {
+			scroll-behavior: smooth;
+		}
+
+		body {
+			background: var(--background);
+			color: white;
+			font-family: Arial, sans-serif;
+			min-height: 100vh;
+		}
+
+		/* Navbar */
+		.navbar {
+			background: var(--surface);
+		}
+
+		.navbar-brand {
+			color: var(--accent) !important;
+			font-size: 26px;
+			font-weight: bold;
+		}
+
+		/* Common Styling */
+		.highlight {
+			color: var(--accent);
+		}
+
+		.details-container {
+			margin-top: 60px;
+			margin-bottom: 60px;
+		}
+
+		.details-card {
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: 15px;
+			padding: 30px;
+			box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+		}
+
+		/* Anime Poster */
+		.anime-poster {
+			width: 100%;
+			height: 450px;
+			object-fit: cover;
+			border-radius: 12px;
+			border: 1px solid var(--border);
+		}
+
+		/* Rating */
+		.rating {
+			color: #ffc107;
+			font-size: 20px;
+		}
+
+		/* Genre */
+		.genre {
+			color: var(--accent);
+			background: #292940;
+			padding: 7px 15px;
+			border-radius: 20px;
+			display: inline-block;
+		}
+
+		/* Buttons */
+		.btn-anime {
+			background: var(--accent);
+			color: black;
+			font-weight: bold;
+			border: none;
+			padding: 10px 20px;
+		}
+
+		.btn-anime:hover {
+			background: var(--accent-hover);
+			color: black;
+		}
+
+		/* Description */
+		.description {
+			color: var(--muted);
+			line-height: 1.8;
+			font-size: 16px;
+		}
+
+		/* Footer */
+		footer {
+			background: var(--surface);
+			color: var(--muted);
+		}
+
+		/* Mobile Responsive */
+		@media (max-width: 768px) {
+
+			.details-container {
+				margin-top: 30px;
+				margin-bottom: 30px;
+			}
+
+			.details-card {
+				padding: 20px;
+			}
+
+			.anime-poster {
+				height: 350px;
+			}
+
+			.details-title {
+				font-size: 28px;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- Navbar -->
+	<nav class="navbar navbar-dark">
+
+		<div class="container">
+
+			<a class="navbar-brand" href="/">
+				AnimeVerse
+			</a>
+
+			<a href="/#anime" class="btn btn-anime">
+				Anime List
+			</a>
+
+		</div>
+
+	</nav>
+
+
+	<!-- Anime Details Section -->
+	<section class="container details-container">
+
+		<div class="details-card">
+
+			<div class="row align-items-center g-4">
+
+				<!-- Anime Poster -->
+				<div class="col-lg-5">
+
+					<img id="animePoster" class="anime-poster" src="https://placehold.co/400x500?text=Anime"
+						alt="Anime Poster">
+
+				</div>
+
+
+				<!-- Anime Information -->
+				<div class="col-lg-7">
+
+					<h1 id="animeName" class="highlight details-title">
+						Anime Name
+					</h1>
+
+
+					<h5 class="mt-4">
+						Genre
+					</h5>
+
+					<p id="animeGenre" class="genre">
+						Anime Genre
+					</p>
+
+
+					<h5>
+						Rating
+					</h5>
+
+					<p id="animeRating" class="rating">
+						⭐ 9.0/10
+					</p>
+
+
+					<h5>
+						Description
+					</h5>
+
+					<p id="animeDescription" class="description">
+						Welcome to AnimeVerse.
+					</p>
+
+
+					<a href="/#anime" class="btn btn-anime mt-3">
+						Back to Anime
+					</a>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+	<!-- Footer -->
+	<footer class="text-center py-4">
+
+		<p class="mb-0">
+			&copy; 2026 AnimeVerse | All Rights Reserved
+		</p>
+
+	</footer>
+
+
+	<!-- Anime Details JavaScript -->
+	<script>
+
+		document.addEventListener("DOMContentLoaded", function () {
+
+			// Get URL parameters
+			const params = new URLSearchParams(window.location.search);
+
+
+			// Anime information
+			const animeData = {
+
+				"One Piece": {
+					poster: "https://placehold.co/400x500?text=ONE+PIECE"
+				},
+
+				"Naruto": {
+					poster: "https://placehold.co/400x500?text=NARUTO"
+				},
+
+				"Attack on Titan": {
+					poster: "https://placehold.co/400x500?text=ATTACK+ON+TITAN"
+				},
+
+				"Demon Slayer": {
+					poster: "https://placehold.co/400x500?text=DEMON+SLAYER"
+				},
+
+				"Jujutsu Kaisen": {
+					poster: "https://placehold.co/400x500?text=JUJUTSU+KAISEN"
+				},
+
+				"Dragon Ball": {
+					poster: "https://placehold.co/400x500?text=DRAGON+BALL"
+				}
+
+			};
+
+
+			// Read anime details
+			const name = params.get("name") || "Anime Name";
+
+			const genre = params.get("genre") || "Not available";
+
+			const rating = params.get("rating") || "Not available";
+
+			const description = params.get("description") ||
+				"Welcome to AnimeVerse. Explore your favourite anime.";
+
+
+			// Get selected anime poster
+			const selectedAnime = animeData[name];
+
+			const poster = selectedAnime
+				? selectedAnime.poster
+				: "https://placehold.co/400x500?text=Anime";
+
+
+			// Display anime information
+			document.getElementById("animeName").textContent = name;
+
+			document.getElementById("animeGenre").textContent = genre;
+
+			document.getElementById("animeRating").textContent =
+				"⭐ " + rating + "/10";
+
+			document.getElementById("animeDescription").textContent =
+				description;
+
+			document.getElementById("animePoster").src = poster;
+
+			document.getElementById("animePoster").alt = name + " Poster";
+
+
+			// Update browser tab title
+			document.title = name + " | AnimeVerse";
+
+		});
+
+	</script>
+
+</body>
+
+</html>
